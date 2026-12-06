@@ -278,6 +278,7 @@ footer { text-align: center; margin-top: 30px; }
     border: 1px solid #006400; /* Keeps the green border for all cells */
 }
 
+/* Christmas background */
 body {
     background-color: #173b2c; /* fallback if the image doesn't load */
     background-image:
@@ -288,12 +289,18 @@ body {
     background-attachment: fixed;
     background-repeat: no-repeat;
 }
+
+/* Falling snow */
+.crt-overlay {
+    z-index: 9999;
+}
+
 .snowfall {
     position: fixed;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    z-index: 9998; /* just below your CRT overlay */
+    z-index: 10000;
 }
 
 .snowfall::before,
@@ -302,29 +309,31 @@ body {
     position: absolute;
     inset: 0;
     background-repeat: repeat;
-    animation: snowfall 12s linear infinite;
+    animation: snow-fall linear infinite;
 }
 
 .snowfall::before {
     background-image:
-        radial-gradient(3px 3px at 25px 35px, #fff 98%, transparent),
-        radial-gradient(2px 2px at 85px 95px, #fff 98%, transparent),
-        radial-gradient(3px 3px at 145px 55px, #fff 98%, transparent);
-    background-size: 180px 180px;
+        radial-gradient(circle, #fff 2px, transparent 3px),
+        radial-gradient(circle, #fff 1px, transparent 2px),
+        radial-gradient(circle, #fff 3px, transparent 4px);
+    background-size: 180px 180px, 140px 140px, 240px 240px;
+    animation-duration: 12s;
 }
 
 .snowfall::after {
-    opacity: 0.55;
+    opacity: 0.6;
     background-image:
-        radial-gradient(2px 2px at 45px 65px, #fff 98%, transparent),
-        radial-gradient(3px 3px at 125px 125px, #fff 98%, transparent);
-    background-size: 240px 240px;
+        radial-gradient(circle, #fff 2px, transparent 3px),
+        radial-gradient(circle, #fff 3px, transparent 4px);
+    background-size: 200px 200px, 300px 300px;
+    background-position: 40px 20px, 120px 80px;
     animation-duration: 20s;
 }
 
-@keyframes snowfall {
+@keyframes snow-fall {
     to {
-        background-position: 0 180px;
+        background-position: 0 100vh, 60px 100vh, 120px 100vh;
     }
 }
 
