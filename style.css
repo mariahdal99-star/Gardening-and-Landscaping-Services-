@@ -282,9 +282,55 @@ body {
     background-color: #173b2c; /* fallback if the image doesn't load */
     background-image:
         linear-gradient(rgba(10, 35, 20, 0.3), rgba(10, 35, 20, 0.3)),
-        url("christmasbg.jpg");
+        url("christmasbg1.jpg");
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
     background-repeat: no-repeat;
+}
+.snowfall {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9998; /* just below your CRT overlay */
+}
+
+.snowfall::before,
+.snowfall::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    animation: snowfall 12s linear infinite;
+}
+
+.snowfall::before {
+    background-image:
+        radial-gradient(3px 3px at 25px 35px, #fff 98%, transparent),
+        radial-gradient(2px 2px at 85px 95px, #fff 98%, transparent),
+        radial-gradient(3px 3px at 145px 55px, #fff 98%, transparent);
+    background-size: 180px 180px;
+}
+
+.snowfall::after {
+    opacity: 0.55;
+    background-image:
+        radial-gradient(2px 2px at 45px 65px, #fff 98%, transparent),
+        radial-gradient(3px 3px at 125px 125px, #fff 98%, transparent);
+    background-size: 240px 240px;
+    animation-duration: 20s;
+}
+
+@keyframes snowfall {
+    to {
+        background-position: 0 180px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowfall::before,
+    .snowfall::after {
+        animation: none;
+    }
 }
