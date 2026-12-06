@@ -277,3 +277,14 @@ footer { text-align: center; margin-top: 30px; }
     text-align: center;
     border: 1px solid #006400; /* Keeps the green border for all cells */
 }
+
+body {
+    background-color: #173b2c; /* fallback if the image doesn't load */
+    background-image:
+        linear-gradient(rgba(10, 35, 20, 0.3), rgba(10, 35, 20, 0.3)),
+        url("christmasbg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
