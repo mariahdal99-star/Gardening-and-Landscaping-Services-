@@ -277,3 +277,33 @@ footer { text-align: center; margin-top: 30px; }
     text-align: center;
     border: 1px solid #006400; /* Keeps the green border for all cells */
 }
+
+/* Christmas theme overrides */
+:root {
+    --dark-green: #174c36;
+    --dark-blue: #a32638;
+    --bright-yellow: #f2c14e;
+    --border-gray: #9aa89e;
+}
+
+body {
+    background-color: #f5f1e8;
+}
+
+.container {
+    background-color: #fffaf0;
+}
+
+nav {
+    background: #e8eee8;
+}
+
+nav button,
+.card-button,
+.back-btn {
+    color: var(--dark-blue);
+}
+
+.log-list {
+    list-style-type: "🎄 ";
+}
